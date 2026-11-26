@@ -4,6 +4,8 @@ module.exports = {
   maxWorkers: 2,
   testEnvironment: "node",
   moduleNameMapper: {
+    // Metro uses one web3.js instance for shared transaction builders and native signers.
+    "^@solana/web3\\.js$": require.resolve("@solana/web3.js"),
     "^@/(.*)$": "<rootDir>/src/$1",
     "^(\\.{1,2}/.*)\\.js$": "$1",
     "^expo-constants$": "<rootDir>/test/expo-constants.js",
